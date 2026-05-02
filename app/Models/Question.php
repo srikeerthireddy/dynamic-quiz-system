@@ -44,7 +44,7 @@ class Question extends Model
     /**
      * Get all options for this question
      */
-    public function options(): HasMany
+    public function options()
     {
         return $this->hasMany(Option::class)->orderBy('order', 'asc');
     }
@@ -52,7 +52,7 @@ class Question extends Model
     /**
      * Get all answers for this question
      */
-    public function answers(): HasMany
+    public function answers()
     {
         return $this->hasMany(Answer::class);
     }
