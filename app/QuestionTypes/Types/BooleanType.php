@@ -31,8 +31,11 @@ class BooleanType implements QuestionTypeInterface
             return 0;
         }
 
-        // Convert answer to boolean
+        // Convert answer to boolean, tolerate different input types
         $userAnswer = filter_var($answer['value'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if ($userAnswer === null) {
+            $userAnswer = (bool) $answer['value'];
+        }
 
         // Get correct answer from metadata or first option marked as correct
         $correctAnswer = $question->metadata['correct_answer'] ?? null;
@@ -48,6 +51,9 @@ class BooleanType implements QuestionTypeInterface
         }
 
         $correctAnswer = filter_var($correctAnswer, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+        if ($correctAnswer === null) {
+            $correctAnswer = (bool) ($question->metadata['correct_answer'] ?? $correctAnswer);
+        }
 
         return $userAnswer === $correctAnswer ? $question->marks : 0;
     }
